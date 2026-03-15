@@ -1,12 +1,20 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function ThemeController() {
-    const [isDark, setIsDark] = useState(true);
+    const [isDark, setIsDark] = useState(false);
+    useEffect(() => {
+        const stored = localStorage.getItem("dark-state");
+            if (stored !== null) {
+            setIsDark(JSON.parse(stored));
+        }
+    }, []);
 
     return (
         <label className="swap swap-rotate">
             {/* this hidden checkbox controls the state */}
-            <input type="checkbox" className="theme-controller" value="synthwave" />
+            <input type="checkbox" className="theme-controller" value="synthwave" 
+                checked={isDark}
+                onChange={() => setIsDark(!isDark)} />
 
             {/* sun icon */}
             <svg
