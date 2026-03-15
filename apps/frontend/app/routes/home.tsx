@@ -1,6 +1,6 @@
 import type { Route } from "./+types/home";
 import ThemeController from "~/components/ThemeController";
-import Sidebar from "~/components/Sidebar";
+import Sidebar from "~/components/Sidebar/Sidebar";
 import Calendar from "~/components/BigCalendar/Calendar";
 
 

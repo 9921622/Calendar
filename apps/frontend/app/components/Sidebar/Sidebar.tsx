@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import AccordionCalendar from "./AccordionCalendar";
 
 
 export default function Sidebar() {
@@ -13,7 +14,7 @@ export default function Sidebar() {
             <li className="is-drawer-close:hidden mb-5 flex justify-center ">
                 <details className="dropdown">
 
-                <summary className="btn p-6 m-1 text-xl rounded-xl bg-gray-600"> 
+                <summary className="btn p-6 m-1 text-xl rounded-xl bg-gray-600 "> 
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="size-5">
                     <path fillRule="evenodd" d="M10 4.25a.75.75 0 0 1 .75.75v4.25H15a.75.75 0 0 1 0 1.5h-4.25V15a.75.75 0 0 1-1.5 0v-4.25H5a.75.75 0 0 1 0-1.5h4.25V5a.75.75 0 0 1 .75-.75Z" clipRule="evenodd" />
                     </svg>
@@ -37,6 +38,10 @@ export default function Sidebar() {
                     <svg aria-label="Next" className="fill-current size-4" slot="next" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="m8.25 4.5 7.5 7.5-7.5 7.5"></path></svg>
                     <calendar-month></calendar-month>
                 </calendar-date>
+            </li>
+
+            <li className="is-drawer-close:hidden mb-5">
+                <AccordionCalendar />
             </li>
         </ul>
     );
