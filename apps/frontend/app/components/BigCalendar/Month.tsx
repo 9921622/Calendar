@@ -2,25 +2,17 @@ import { useMemo } from "react";
 import Day from "./Day";
 
 
-function getTotalDays(date : Date) {
-    return (new Date(date.getFullYear(), date.getMonth() + 1, 0)).getDate();
-}
-function getDaysInMonth(date : Date) {
-    // get all days in the given date based on month and year
-    const days: Date[] = [];
-    for (let i = 1; i <= getTotalDays(date); i++)
-        days.push(new Date(date.getFullYear(), date.getMonth(), i));
-    return days;   
-}
 
 type MonthProp = {
     className?: string;
     activeDate : Date;
-    currDate : Date;
+    selectedDate : Date;
+    setSelectedDate : React.Dispatch<React.SetStateAction<Date>>;
 };
-export default function Month({ className, activeDate, currDate } : MonthProp) {
+export default function Month({ className, activeDate, selectedDate, setSelectedDate } : MonthProp) {
     const weekNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
+    // set the dates to be shown in the calendar grid
     const dates = useMemo(() => {
         const firstOfMonth = new Date(activeDate.getFullYear(), activeDate.getMonth(), 1);
         const start = new Date(firstOfMonth);
@@ -37,29 +29,40 @@ export default function Month({ className, activeDate, currDate } : MonthProp) {
     }, [activeDate.getFullYear(), activeDate.getMonth()]);
 
 
-    
-
     return (
         <div className={`${className} grid grid-cols-7`}>
 
+
             {weekNames.map(w => (
-                <div key={w} className="text-center font-bold">
+                <div key={w} className="text-center font-bold select-none">
                     {w}
                 </div>
             ))}
 
-            {dates.map((d, i) => (
-                <Day 
-                    className="border-s border-gray-200 rounded-md"
-                    key={d.toISOString() + i} date={d} 
-                    state={
-                        d.getMonth() !== activeDate.getMonth()
-                        ? "mute"
-                        : d.toDateString() === activeDate.toDateString()
-                        ? "active"
-                        : ""
-                }></Day>
-            ))}
+
+
+            {dates.map((d, i) => {
+                let state = "";
+                const today = new Date();
+                if (d.toDateString() === selectedDate.toDateString()) {
+                    state = "active"; 
+                } else if (d.toDateString() === today.toDateString()) {
+                    state = "today";
+                } else if (d.getMonth() !== activeDate.getMonth()) {
+                    state = "mute";
+                }
+
+                return (
+                    <Day 
+                        className="border-s border-gray-200 rounded-md"
+                        key={d.toISOString() + i} 
+                        date={d} 
+                        state={state}
+                        OnClick={() => setSelectedDate(d)}
+                    />
+                );
+            })}
+
             
         </div>
     );

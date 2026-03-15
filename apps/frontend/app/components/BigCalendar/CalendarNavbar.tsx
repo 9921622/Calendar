@@ -12,10 +12,10 @@ import type React from "react";
 type CNavProps = {
     activeDate : Date;
     setActiveDate : React.Dispatch<Date>;
-    currDate : Date;
+    selectedDate : Date;
 };
 
-export default function CalendarNavbar({ activeDate, setActiveDate, currDate } : CNavProps) {
+export default function CalendarNavbar({ activeDate, setActiveDate, selectedDate } : CNavProps) {
 
     const PrevMonth = () => {
         const newDate = new Date(activeDate.getFullYear(), activeDate.getMonth() - 1, 1);
@@ -32,7 +32,7 @@ export default function CalendarNavbar({ activeDate, setActiveDate, currDate } :
         <div className="navbar bg-base-100 shadow-sm">
 
             <div className="flex-none border border-gray-50 rounded-md p-2 text-m cursor-pointer"
-                onClick={() => setActiveDate(new Date(currDate))}
+                onClick={() => setActiveDate(new Date())}
                 >
                 Today
             </div>
