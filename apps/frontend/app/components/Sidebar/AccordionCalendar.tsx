@@ -10,8 +10,8 @@ export default function AccordionCalendar() {
     ];
 
     return (
-        <div className="w-full">
-        <div className="collapse collapse-arrow">
+        <div className="mx-4">
+        <div className="collapse collapse-arrow bg-base-100 border-base-300 border">
             
             <input type="checkbox" />
 
@@ -23,9 +23,9 @@ export default function AccordionCalendar() {
             <ul className="flex flex-col gap-1">
 
                 {
-                    calendars.map(c => (
-                        <li className="ml-5 justify-start">
-                            <input type="checkbox" defaultChecked className="checkbox checkbox-l mr-2" />
+                    calendars.map((c, i) => (
+                        <li key={i} className="ml-2 justify-start">
+                            <input type="checkbox" defaultChecked className="checkbox checkbox-sm mr-2" />
                             {c}
                         </li>
                     ))
