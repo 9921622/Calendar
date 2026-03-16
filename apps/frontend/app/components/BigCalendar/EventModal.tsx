@@ -129,15 +129,23 @@ export default function EventModal({ id }: EventModalProps) {
             setColor(colors[0]);
             setTitle("");
             setDescription("");
-
-            console.log("Modal closed, state reset");
         };
 
         dialog.addEventListener("close", handleClose);
         return () => dialog.removeEventListener("close", handleClose);
     }, []);
 
-
+    function OnSubmit(e : any) {
+        e.preventDefault();
+        console.log(
+            title,
+            description,
+            calendar,
+            fromDate,
+            toDate,
+            color
+        );
+    }
 
     return (
         <dialog id={id} ref={dialogRef} className="modal">
@@ -180,7 +188,7 @@ export default function EventModal({ id }: EventModalProps) {
                     </div>
 
                     <div className="divider my-1"></div>
-                    <button className="btn btn-success">Save</button>
+                    <button type="submit" className="btn btn-success" onClick={OnSubmit}>Save</button>
 
                     </fieldset>
 
