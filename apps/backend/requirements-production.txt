@@ -1,0 +1,8 @@
+# main
+Flask
+Flask-SQLAlchemy
+flask-marshmallow
+marshmallow-sqlalchemy
+
+# utils
+python-dotenv
